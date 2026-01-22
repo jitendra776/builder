@@ -1,1 +1,71 @@
-<p>basket works!</p>
+<div class="basket-page">
+  <nav class="navigation">
+    <a href="/" class="brand">World Peas</a>
+    <div class="nav-links">
+      <a href="/shop">Shop</a>
+      <a href="/newstand">Newstand</a>
+      <a href="/who-we-are">Who we are</a>
+      <a href="/my-profile">My profile</a>
+    </div>
+    <button class="cart-btn">Basket (3)</button>
+  </nav>
+
+  <header class="page-header">
+    <h1>Basket</h1>
+    <p class="item-count">3 items</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="basket-content">
+    <div class="product-list">
+      @for (product of products(); track product.id) {
+        <div class="product-card">
+          <img [src]="product.image" [alt]="product.name" class="product-image" />
+          <div class="product-info">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-price-per-unit">{{ product.pricePerUnit }}</p>
+            <div class="quantity-input">
+              <span class="quantity-value">{{ product.quantity }}</span>
+              <button class="edit-btn" aria-label="Edit quantity">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <mask id="path-1-inside-1" fill="white">
+                    <path d="M2.12132 17.3241L3.18198 12.0208L13.7886 1.41421C14.5696 0.633165 15.836 0.633165 16.617 1.41421L18.0312 2.82843C18.8123 3.60948 18.8123 4.87581 18.0312 5.65685L7.42462 16.2635L2.12132 17.3241Z"/>
+                  </mask>
+                  <path d="M2.12132 17.3241L1.14074 17.128L0.846565 18.5989L2.31744 18.3047L2.12132 17.3241ZM3.18198 12.0208L2.47487 11.3137L2.26078 11.5278L2.2014 11.8247L3.18198 12.0208ZM16.617 1.41421L17.3241 0.707107V0.707107L16.617 1.41421ZM18.0312 5.65685L18.7383 6.36396L18.0312 5.65685ZM7.42462 16.2635L7.62074 17.244L7.91763 17.1847L8.13173 16.9706L7.42462 16.2635ZM2.12132 17.3241L3.1019 17.5202L4.16256 12.2169L3.18198 12.0208L2.2014 11.8247L1.14074 17.128L2.12132 17.3241ZM3.18198 12.0208L3.88909 12.7279L14.4957 2.12132L13.7886 1.41421L13.0815 0.707107L2.47487 11.3137L3.18198 12.0208ZM13.7886 1.41421L14.4957 2.12132C14.8862 1.7308 15.5194 1.7308 15.9099 2.12132L16.617 1.41421L17.3241 0.707107C16.1525 -0.464466 14.253 -0.464466 13.0815 0.707107L13.7886 1.41421ZM16.617 1.41421L15.9099 2.12132L17.3241 3.53553L18.0312 2.82843L18.7383 2.12132L17.3241 0.707107L16.617 1.41421ZM18.0312 2.82843L17.3241 3.53553C17.7146 3.92606 17.7146 4.55922 17.3241 4.94975L18.0312 5.65685L18.7383 6.36396C19.9099 5.19239 19.9099 3.29289 18.7383 2.12132L18.0312 2.82843ZM18.0312 5.65685L17.3241 4.94975L6.71751 15.5563L7.42462 16.2635L8.13173 16.9706L18.7383 6.36396L18.0312 5.65685ZM7.42462 16.2635L7.22851 15.2829L1.9252 16.3435L2.12132 17.3241L2.31744 18.3047L7.62074 17.244L7.42462 16.2635Z" fill="black" mask="url(#path-1-inside-1)"/>
+                  <path d="M0 0L2.82843 2.82843" stroke="black"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p class="product-total">{{ product.total }}</p>
+        </div>
+      }
+    </div>
+
+    <aside class="order-summary">
+      <h2 class="summary-title">Order summary</h2>
+      <div class="summary-row">
+        <span class="summary-label">Subtotal</span>
+        <span class="summary-value">{{ subtotal() }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Shipping</span>
+        <span class="summary-value">{{ shipping() }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Tax</span>
+        <span class="summary-value">{{ tax() }}</span>
+      </div>
+      <div class="summary-row total-row">
+        <span class="summary-label">Total</span>
+        <span class="summary-value">{{ total() }}</span>
+      </div>
+      <button class="checkout-btn">
+        Continue to payment
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 16H24M24 16L18 10M24 16L18 22" stroke="white" stroke-width="2"/>
+        </svg>
+      </button>
+    </aside>
+  </div>
+</div>
